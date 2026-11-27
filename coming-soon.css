@@ -1,0 +1,283 @@
+/* ==========================================================================
+   PROMETHEUS COMING SOON — WAITLIST OVERRIDES (Brand Identity v2.1)
+   Layers cleanly on top of ./styles.css with zero token drift.
+   ========================================================================== */
+
+.hero-tags {
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  line-height: 1;
+}
+
+.hero-tag-coming {
+  background: var(--ember-tint);
+  color: var(--ember);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(201, 68, 8, 0.22);
+}
+
+.hero-tag:not(.hero-tag-coming) {
+  padding: 6px 0;
+}
+
+.price-big-vs {
+  text-decoration: none;
+}
+
+/* Waitlist Modal */
+.waitlist-card {
+  max-width: 472px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid var(--divider);
+}
+
+.waitlist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--ember-tint);
+  color: var(--ember);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.waitlist-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.waitlist-sub {
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+}
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waitlist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waitlist-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.waitlist-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--divider);
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.waitlist-input::placeholder {
+  color: #9A938B;
+}
+
+.waitlist-input:focus {
+  outline: none;
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(22, 20, 18, 0.08);
+}
+
+.waitlist-input.is-invalid {
+  border-color: #C81E1E;
+  background: #FEF2F2;
+}
+
+/* Optional Audience Pills */
+.waitlist-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.waitlist-role-pill {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--divider);
+  background: var(--bg-hero);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.waitlist-role-pill:hover {
+  border-color: rgba(22, 20, 18, 0.35);
+  color: var(--ink-primary);
+}
+
+.waitlist-role-pill.is-selected {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+/* Explicit Un-Prechecked Promotional Email Consent */
+.waitlist-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: var(--bg-hero);
+  border: 1px solid var(--divider);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.waitlist-consent.is-invalid {
+  border-color: #C81E1E;
+  background: #FEF2F2;
+}
+
+.waitlist-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.waitlist-consent-text {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.waitlist-error {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #C81E1E;
+  margin-top: -6px;
+}
+
+.waitlist-error[hidden] {
+  display: none;
+}
+
+.waitlist-footnote {
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* Success State */
+.waitlist-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 10px 4px 4px;
+}
+
+.waitlist-success[hidden] {
+  display: none;
+}
+
+.waitlist-success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--mint-bg);
+  color: var(--mint-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waitlist-success-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.waitlist-success-desc {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 36ch;
+}
+
+.waitlist-saved-email {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-hero);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+}
+
+/* Optional Founder Admin Pill (?waitlist=admin) */
+.waitlist-admin-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--obsidian);
+  color: var(--bone);
+  border: 1px solid var(--obsidian-800);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.waitlist-admin-pill[hidden] {
+  display: none;
+}
+
+.waitlist-admin-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ember);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
