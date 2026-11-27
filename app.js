@@ -988,7 +988,7 @@
   const urlLang = (urlParams.get('lang') || '').toLowerCase();
   const urlDual = (urlParams.get('dual') || '').toLowerCase();
   const urlStepRaw = parseInt(urlParams.get('step') || '1', 10);
-  const initialLang = (urlLang && COPY[urlLang]) ? urlLang : 'en';
+  const initialLang = (urlLang && COPY[urlLang]) ? urlLang : 'az';
   const initialDual = (urlDual === 'ready' || urlDual === 'exploring') ? urlDual : 'exploring';
   const initialHowStep = (!Number.isNaN(urlStepRaw) && urlStepRaw >= 1 && urlStepRaw <= 4) ? urlStepRaw - 1 : 0;
 
@@ -1016,7 +1016,7 @@
   }
 
   function applyTranslations() {
-    const dict = COPY[state.lang] || COPY.en;
+    const dict = COPY[state.lang] || COPY.az;
     document.documentElement.lang = state.lang;
     document.title = dict.pageTitle;
 
@@ -1307,7 +1307,7 @@
 
   function renderModal() {
     if (!previewModal) return;
-    const m = (COPY[state.lang] || COPY.en).modal;
+    const m = (COPY[state.lang] || COPY.az).modal;
     const isDirectLogin = state.modalEntry === 'login';
     const isSignedIn = state.modalStep === 5 && Boolean(state.authUser);
 
@@ -1727,7 +1727,7 @@
     const handleOAuthClick = (provider) => {
       if (state.oauthPending) return;
       state.oauthPending = provider;
-      syncOAuthButtons((COPY[state.lang] || COPY.en).modal);
+      syncOAuthButtons((COPY[state.lang] || COPY.az).modal);
 
       oauthTimer = window.setTimeout(() => {
         oauthTimer = null;
@@ -1770,7 +1770,7 @@
 
           const callParams = new URLSearchParams();
           callParams.set('mode', state.modalMode === 'chat' ? 'chat' : 'voice');
-          callParams.set('lang', state.lang || 'en');
+          callParams.set('lang', state.lang || 'az');
           if (state.authUser && state.authUser.provider) {
             callParams.set('provider', state.authUser.provider);
           }
@@ -2135,7 +2135,7 @@
   }
 
   function buildStepDemoCanvas(idx, lang) {
-    const d = STEP_DEMO_COPY[lang] || STEP_DEMO_COPY.en;
+    const d = STEP_DEMO_COPY[lang] || STEP_DEMO_COPY.az;
     const canvas = document.createElement('div');
     canvas.className = 'step-demo-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -2378,7 +2378,7 @@
   }
 
   function renderHowItWorksContent() {
-    const howDict = (COPY[state.lang] || COPY.en).how;
+    const howDict = (COPY[state.lang] || COPY.az).how;
     if (!howDict || !Array.isArray(howDict.details)) return;
 
     const listEl = document.getElementById('howStepsList');

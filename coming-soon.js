@@ -223,14 +223,14 @@
   const adminCount = document.getElementById('waitlistAdminCount');
   const adminExportBtn = document.getElementById('waitlistAdminExport');
 
-  let currentLang = document.documentElement.lang || 'en';
+  let currentLang = document.documentElement.lang || 'az';
   let selectedRole = '';
   let currentSource = 'hero';
   let lastTrigger = null;
 
   function renderRoles(lang) {
     if (!waitlistRoles) return;
-    const dict = (CS_COPY[lang] || CS_COPY.en).waitlist;
+    const dict = (CS_COPY[lang] || CS_COPY.az).waitlist;
     waitlistRoles.textContent = '';
     dict.roles.forEach((role) => {
       const btn = document.createElement('button');
@@ -247,7 +247,7 @@
   }
 
   function applyComingSoonCopy(lang) {
-    currentLang = CS_COPY[lang] ? lang : 'en';
+    currentLang = CS_COPY[lang] ? lang : 'az';
     const d = CS_COPY[currentLang];
     document.title = d.pageTitle;
 
@@ -369,7 +369,7 @@
     waitlistForm.addEventListener('submit', (e) => {
       e.preventDefault();
       clearErrors();
-      const w = (CS_COPY[currentLang] || CS_COPY.en).waitlist;
+      const w = (CS_COPY[currentLang] || CS_COPY.az).waitlist;
       const rawEmail = (waitlistEmail ? waitlistEmail.value : '').trim();
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail);
 
@@ -427,11 +427,11 @@
   }
 
   window.addEventListener('prometheus:langchange', (e) => {
-    const nextLang = (e && e.detail && e.detail.lang) || document.documentElement.lang || 'en';
+    const nextLang = (e && e.detail && e.detail.lang) || document.documentElement.lang || 'az';
     applyComingSoonCopy(nextLang);
   });
 
   // Initial sync right after app.js executes
-  applyComingSoonCopy(document.documentElement.lang || 'en');
+  applyComingSoonCopy(document.documentElement.lang || 'az');
   updateAdminBadge();
 })();
