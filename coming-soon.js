@@ -36,6 +36,7 @@
         footnote: 'No spam — only launch updates and founding cohort offers.',
         errEmail: 'Please enter a valid email address.',
         errConsent: 'Please check the box so we can save your email for launch and promotional updates.',
+        errSend: 'We could not save your email just now. Please try again.',
         successTitle: "You're on the list!",
         successDesc: 'Your email has been saved for early access and launch offers. We will reach out as soon as doors open.',
         dupTitle: "You're already on the list!",
@@ -72,6 +73,7 @@
         footnote: 'Spam yoxdur — yalnız açılış xəbərləri və erkən giriş təklifləri.',
         errEmail: 'Zəhmət olmasa düzgün e-poçt ünvanı daxil et.',
         errConsent: 'Zəhmət olmasa açılış və təklif e-poçtları üçün razılıq xanasını işarələ.',
+        errSend: 'E-poçtunu indi yadda saxlaya bilmədik. Zəhmət olmasa yenidən cəhd et.',
         successTitle: 'Artıq siyahıdasan!',
         successDesc: 'E-poçtun erkən giriş və açılış təklifləri üçün yadda saxlanıldı. Qapılar açılan kimi sənə yazacağıq.',
         dupTitle: 'Artıq siyahıda varsan!',
@@ -108,6 +110,7 @@
         footnote: 'Без спама — только новости запуска и предложения первого потока.',
         errEmail: 'Пожалуйста, укажи корректный адрес электронной почты.',
         errConsent: 'Пожалуйста, отметь согласие, чтобы мы могли сохранить email для рассылки.',
+        errSend: 'Не получилось сохранить email. Попробуй ещё раз.',
         successTitle: 'Ты в списке!',
         successDesc: 'Твой email сохранён для раннего доступа и предложений запуска. Мы напишем сразу, как откроемся.',
         dupTitle: 'Ты уже в списке!',
@@ -118,7 +121,7 @@
   };
 
   /* ========================================================================
-     WAITLIST PERSISTENCE (Local Store + Optional Backend POST /api/v1/waitlist)
+     WAITLIST PERSISTENCE (Local Store + POST /api/waitlist)
      ======================================================================== */
   function readList() {
     try {
@@ -138,18 +141,21 @@
     }
   }
 
-  function saveSubscriber({ email, lang, role, source }) {
+  function findSubscriber(email) {
     const normalized = email.trim().toLowerCase();
     const list = readList();
-    const existing = list.find((item) => item.email === normalized);
-    if (existing) {
-      return { duplicate: true, entry: existing, total: list.length };
-    }
+    return {
+      normalized,
+      list,
+      existing: list.find((item) => item.email === normalized) || null
+    };
+  }
 
+  function buildEntry({ email, lang, role, source }) {
     const params = new URLSearchParams(window.location.search);
-    const entry = {
+    return {
       id: `wl_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
-      email: normalized,
+      email,
       lang,
       role: role || 'unspecified',
       source: source || 'coming_soon',
@@ -159,21 +165,17 @@
       utm_campaign: params.get('utm_campaign') || '',
       created_at: new Date().toISOString()
     };
+  }
 
-    list.push(entry);
-    writeList(list);
-
-    // Optional production backend sync if configured (e.g. window.PROMETHEUS_WAITLIST_ENDPOINT = '/api/v1/waitlist')
-    if (typeof window.PROMETHEUS_WAITLIST_ENDPOINT === 'string' && window.PROMETHEUS_WAITLIST_ENDPOINT) {
-      fetch(window.PROMETHEUS_WAITLIST_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry),
-        keepalive: true
-      }).catch(() => {});
+  async function sendWaitlist(entry) {
+    const response = await fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    });
+    if (!response.ok) {
+      throw new Error('send');
     }
-
-    return { duplicate: false, entry, total: list.length };
   }
 
   function exportCsv() {
@@ -366,12 +368,13 @@
   }
 
   if (waitlistForm) {
-    waitlistForm.addEventListener('submit', (e) => {
+    waitlistForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearErrors();
       const w = (CS_COPY[currentLang] || CS_COPY.az).waitlist;
       const rawEmail = (waitlistEmail ? waitlistEmail.value : '').trim();
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail);
+      const submitBtn = waitlistForm.querySelector('button[type="submit"]');
 
       if (!emailOk) {
         if (waitlistEmail) {
@@ -395,30 +398,57 @@
         return;
       }
 
-      const result = saveSubscriber({
-        email: rawEmail,
-        lang: currentLang,
-        role: selectedRole,
-        source: currentSource
-      });
+      const showDone = (duplicate, savedEmail) => {
+        if (waitlistSuccessTitle) {
+          waitlistSuccessTitle.textContent = duplicate ? w.dupTitle : w.successTitle;
+        }
+        if (waitlistSuccessDesc) {
+          waitlistSuccessDesc.textContent = duplicate ? w.dupDesc : w.successDesc;
+        }
+        if (waitlistSavedEmail) {
+          waitlistSavedEmail.textContent = savedEmail;
+        }
+        if (waitlistFormWrap) waitlistFormWrap.hidden = true;
+        if (waitlistSuccess) waitlistSuccess.hidden = false;
+      };
 
-      if (waitlistSuccessTitle) {
-        waitlistSuccessTitle.textContent = result.duplicate ? w.dupTitle : w.successTitle;
-      }
-      if (waitlistSuccessDesc) {
-        waitlistSuccessDesc.textContent = result.duplicate ? w.dupDesc : w.successDesc;
-      }
-      if (waitlistSavedEmail) {
-        waitlistSavedEmail.textContent = result.entry.email;
-      }
-      if (waitlistFormWrap) waitlistFormWrap.hidden = true;
-      if (waitlistSuccess) waitlistSuccess.hidden = false;
+      if (submitBtn) submitBtn.disabled = true;
 
-      if (waitlistEmail) waitlistEmail.value = '';
-      if (waitlistConsent) waitlistConsent.checked = false;
-      selectedRole = '';
-      renderRoles(currentLang);
-      updateAdminBadge();
+      try {
+        const found = findSubscriber(rawEmail);
+        if (found.existing) {
+          showDone(true, found.existing.email);
+          if (waitlistEmail) waitlistEmail.value = '';
+          if (waitlistConsent) waitlistConsent.checked = false;
+          selectedRole = '';
+          renderRoles(currentLang);
+          return;
+        }
+
+        const entry = buildEntry({
+          email: found.normalized,
+          lang: currentLang,
+          role: selectedRole,
+          source: currentSource
+        });
+        await sendWaitlist(entry);
+        found.list.push(entry);
+        writeList(found.list);
+
+        showDone(false, entry.email);
+        if (waitlistEmail) waitlistEmail.value = '';
+        if (waitlistConsent) waitlistConsent.checked = false;
+        selectedRole = '';
+        renderRoles(currentLang);
+        updateAdminBadge();
+      } catch (_err) {
+        if (waitlistError) {
+          waitlistError.textContent = w.errSend;
+          waitlistError.hidden = false;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
