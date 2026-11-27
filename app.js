@@ -233,7 +233,7 @@
         follow: 'Follow us',
         about: 'About',
         parents: 'For Parents',
-        contact: 'Contact',
+        contact: 'Contact us',
         copy: '© 2026 Prometheus. All rights reserved.',
         privacy: 'Privacy Policy',
         terms: 'Terms of Service'
@@ -558,7 +558,7 @@
         follow: 'Bizi izlə',
         about: 'Haqqımızda',
         parents: 'Valideynlər üçün',
-        contact: 'Əlaqə',
+        contact: 'Bizimlə əlaqə',
         copy: '© 2026 Prometheus. Bütün hüquqlar qorunur.',
         privacy: 'Məxfilik siyasəti',
         terms: 'İstifadə şərtləri'
@@ -883,7 +883,7 @@
         follow: 'Мы в соцсетях',
         about: 'О нас',
         parents: 'Для родителей',
-        contact: 'Контакты',
+        contact: 'Связаться с нами',
         copy: '© 2026 Prometheus. Все права защищены.',
         privacy: 'Политика конфиденциальности',
         terms: 'Условия использования'
