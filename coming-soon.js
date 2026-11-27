@@ -416,7 +416,7 @@
 
       try {
         const found = findSubscriber(rawEmail);
-        if (found.existing) {
+        if (found.existing && found.existing.sent) {
           showDone(true, found.existing.email);
           if (waitlistEmail) waitlistEmail.value = '';
           if (waitlistConsent) waitlistConsent.checked = false;
@@ -432,7 +432,12 @@
           source: currentSource
         });
         await sendWaitlist(entry);
-        found.list.push(entry);
+        entry.sent = true;
+        if (found.existing) {
+          Object.assign(found.existing, entry);
+        } else {
+          found.list.push(entry);
+        }
         writeList(found.list);
 
         showDone(false, entry.email);
